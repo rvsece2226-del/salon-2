@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxe Hair Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f5f0;--sand:#efe8df;--ink:#252321;--mute:#625c57;--line:#ddd4c8;--gold:#b99a70;--gold-d:#745a35;--card:#fff;--ph:#f3efe8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--ink)}
+h1{font-size:56px;line-height:64px;letter-spacing:-.5px}
+h2{font-size:44px;line-height:52px;letter-spacing:-.25px}
+h3{font-size:22px;line-height:30px}
+p{color:var(--mute)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.sec{padding:96px 0}
+.sand{background:var(--sand)}
+.center{text-align:center}
+.head{max-width:672px;margin:0 auto 64px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-d)}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:9999px;font:500 14px/20px 'DM Sans',sans-serif;letter-spacing:.25px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.2s}
+.btn:hover{opacity:.85}
+.btn.out{background:transparent;color:var(--ink)}
+.btn.out:hover{background:var(--ink);color:#fff;opacity:1}
+.btn.pill{background:#fff;border-color:var(--line);color:var(--ink);padding:11px 17px;gap:6px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;gap:16px}
+.logo{font-size:22px;line-height:30px;letter-spacing:.55px}
+nav{display:flex;gap:32px}
+nav a{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.25px;color:var(--mute)}
+nav a.on,nav a:hover{color:var(--ink)}
+header .btn{padding:10px 24px}
+/* grid sections */
+.two{display:grid;grid-template-columns:repeat(12,1fr);gap:64px;align-items:center}
+.l{grid-column:1/span 6}.r{grid-column:7/span 6}
+.hero{padding-top:80px;padding-bottom:80px}
+.hero .l{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.row{display:flex;gap:16px;flex-wrap:wrap;padding-top:8px}
+.note{display:flex;align-items:center;gap:10px;font-size:13px;line-height:20px;color:var(--mute);padding-top:8px}
+.note svg{color:var(--gold-d)}
+.frame{position:relative}
+.frame:before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid rgba(185,154,112,.5);border-radius:24px}
+.photo{position:relative;background:var(--sand);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);aspect-ratio:3/4;width:100%}
+.photo.w{aspect-ratio:4/3}
+.photo:after,.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(185,154,112,.14),rgba(255,255,255,0) 55%)}
+.stats{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:49px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat b{display:block;font:500 44px/52px 'Playfair Display',serif;letter-spacing:-.25px}
+.stat span{font-size:15px;line-height:24px;color:var(--mute);display:block;padding-top:4px}
+.about{padding:96px 0}
+.about .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.about .r div.t{display:flex;flex-direction:column;gap:16px}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.ph{position:relative;background:var(--ph);aspect-ratio:3/4}
+.card .b{padding:24px;display:flex;flex-direction:column;gap:16px}
+.card .b div{display:flex;flex-direction:column;gap:8px}
+.card p{font-size:15px;line-height:24px}
+.more{display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important;font:500 14px/20px 'DM Sans',sans-serif;letter-spacing:.25px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(12,1fr);gap:64px;align-items:start;padding-top:96px;padding-bottom:0}
+.why .l{grid-column:1/span 5;display:flex;flex-direction:column;gap:16px}
+.why .r{grid-column:6/span 7;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ben{border-top:1px solid var(--line);padding-top:25px;display:flex;flex-direction:column;gap:12px}
+.ben .n{display:flex;justify-content:space-between;align-items:center;color:var(--gold-d)}
+.ben .n span{font:500 22px/30px 'Playfair Display',serif}
+.ben .n svg{width:28px;height:28px}
+.ben p{font-size:15px;line-height:24px}
+/* gallery */
+.gal{margin-top:96px;padding-top:192px}
+.gal-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px}
+.gal-h div{display:flex;flex-direction:column;gap:12px;max-width:672px}
+.mas{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.fig{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;position:relative}
+.fig .ph{aspect-ratio:1}
+.fig.w .ph{aspect-ratio:4/3}
+.fig.t .ph{aspect-ratio:3/4}
+.fig figcaption{border-top:1px solid var(--line);padding:15px 20px 14px;font:500 14px/20px 'DM Sans',sans-serif;letter-spacing:.25px;background:#fff}
+.f1{grid-column:1/span 4;grid-row:1/span 2;align-self:stretch;display:flex;flex-direction:column}
+.f1 .ph{aspect-ratio:auto;flex:1;min-height:600px}
+.f2{grid-column:5/span 4}.f3{grid-column:9/span 4}.f4{grid-column:5/span 5}.f5{grid-column:10/span 3}
+/* testimonials */
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:33px;display:flex;flex-direction:column;gap:24px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.tc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.stars{display:flex;gap:4px;color:var(--gold)}
+.stars svg{fill:currentColor;stroke:none}
+.tc .top>svg{width:28px;height:28px;color:var(--line);fill:currentColor;stroke:none}
+.tc p{color:var(--ink)}
+.tc .who{border-top:1px solid var(--line);padding-top:17px;font:500 14px/20px 'DM Sans',sans-serif;letter-spacing:.25px;margin-top:auto}
+/* booking */
+.book .l{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.price{background:#fff;border:1px solid var(--gold);border-radius:24px;padding:25px;max-width:448px;width:100%;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.price .t{display:flex;justify-content:space-between;align-items:flex-end}
+.price .t b{font:500 36px/44px 'Playfair Display',serif;letter-spacing:-.25px}
+.price .t span{background:#f3eadf;color:#412d0c;border-radius:9999px;padding:4px 12px;font-size:11px;line-height:14px;font-weight:600;letter-spacing:1.25px;text-transform:uppercase}
+.price strong{font-size:18px;line-height:26px;font-weight:600;padding-top:4px}
+.price p{font-size:15px;line-height:24px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:41px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.bcard h3{font-size:28px;line-height:36px;margin-bottom:6px}
+.bcard>p{font-size:15px;line-height:24px;margin-bottom:24px}
+form{display:flex;flex-direction:column;gap:20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+label{font:500 14px/20px 'DM Sans',sans-serif;letter-spacing:.25px}
+label i{color:#ba1a1a;font-style:normal}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px 17px;font:400 15px 'DM Sans',sans-serif;color:var(--ink);outline:none;transition:.2s}
+input::placeholder{color:var(--mute)}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(185,154,112,.2)}
+form .btn{width:100%;padding:16px 28px;margin-top:8px}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.safe{text-align:center;font-size:13px;line-height:20px;color:var(--mute)}
+.msg{display:none;text-align:center;font-size:14px;line-height:22px;padding:12px 16px;border-radius:16px}
+.msg.ok{display:block;background:#eaf3ea;color:#2d5a2d}
+.msg.err{display:block;background:#fbeaea;color:#8a1c1c}
+/* faq */
+.faq{max-width:896px;margin:0 auto;padding:96px 40px}
+.faq h2{text-align:center;margin-bottom:48px}
+.faq .list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;line-height:26px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;transition:.2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{font-size:15px;line-height:24px;padding:0 40px 20px 0}
+/* contact */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.info div{display:flex;gap:14px;align-items:flex-start}
+.info svg{width:22px;height:22px;margin-top:2px;color:var(--gold-d)}
+.info small{display:block;font-size:11px;line-height:14px;font-weight:600;letter-spacing:1.25px;text-transform:uppercase;color:var(--mute)}
+.info span{font-size:15px;line-height:24px;color:var(--ink)}
+.contact .l{display:flex;flex-direction:column;gap:24px}
+.contact .l>div:first-child{display:flex;flex-direction:column;gap:12px}
+.map{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:340px;display:flex;align-items:center;justify-content:center;padding:77px 33px}
+.map:before{content:"";position:absolute;inset:0;opacity:.4;background-image:linear-gradient(90deg,var(--line) 2.5%,transparent 2.5%),linear-gradient(180deg,var(--line) 2.5%,transparent 2.5%);background-size:40px 40px}
+.pin{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px 33px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.pin>svg{width:36px;height:36px;color:var(--gold-d)}
+.pin small{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.5px;color:var(--gold-d);padding-top:4px}
+.pin p{font-size:13px;line-height:20px}
+/* footer */
+footer{background:var(--ink);color:#ddd4c8}
+footer .wrap{padding-top:64px;padding-bottom:64px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:49px;border-bottom:1px solid rgba(98,92,87,.3);margin-bottom:32px}
+.fg h4{font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.fg a,.fg span,.fg p{display:block;font-size:15px;line-height:24px;color:#ddd4c8;margin-bottom:8px}
+.fg a:hover{color:#fff}
+.fg .logo{color:var(--bg);margin-bottom:12px}
+.copy{font-size:13px;line-height:20px}
+/* responsive */
+@media(max-width:1024px){
+ h1{font-size:46px;line-height:54px}h2{font-size:36px;line-height:44px}
+ .wrap{padding:0 32px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .two,.why{gap:40px}
+ .fg{grid-template-columns:repeat(2,1fr)}
+ .f1{grid-column:1/span 12;grid-row:auto}.f1 .ph{min-height:0;aspect-ratio:4/3}
+ .f2,.f3{grid-column:span 6}.f4{grid-column:span 7}.f5{grid-column:span 5}
+}
+@media(max-width:860px){
+ nav{display:none}
+ .l,.r,.why .l,.why .r{grid-column:1/-1}
+ .two,.why{grid-template-columns:1fr}
+ .hero{padding-top:48px}
+ .hero .r{order:-1}
+ .frame:before{inset:10px -6px -10px 6px}
+ .sec,.about{padding:64px 0}
+ .why{padding-top:64px}
+ .gal{margin-top:64px;padding-top:96px}
+ .gal-h{flex-direction:column;align-items:flex-start}
+ .tcards{grid-template-columns:1fr}
+ .stats .wrap{grid-template-columns:1fr 1fr;row-gap:32px}
+ .stat:nth-child(3){border-left:0}
+ .head{margin-bottom:40px}
+ .faq{padding:64px 24px}
+}
+@media(max-width:600px){
+ h1{font-size:38px;line-height:46px}h2{font-size:30px;line-height:38px}
+ .wrap{padding:0 20px}
+ header .btn{padding:9px 16px}.logo{font-size:18px}
+ .cards,.why .r,.info{grid-template-columns:1fr}
+ .f2,.f3,.f4,.f5{grid-column:1/-1}
+ .bcard{padding:28px 22px}
+ .fg{grid-template-columns:1fr}
+ .row .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+<symbol id="quo" viewBox="0 0 24 24"><path d="M3 21V13c0-5 3-8 7-9l.8 2C8.6 7 7.8 8.700 7.800 11H11v10zM13 21V13c0-5 3-8 7-9l.8 2c-2.200 1-3 2.700-3 5H21v10z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 6-8 11-8 11z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12l1 13H5zM9 8a3 3 0 016 0"/></symbol>
+<symbol id="lotus" viewBox="0 0 24 24"><path d="M12 4c3 3 3 9 0 13-3-4-3-10 0-13zM3 10c4 0 7 3 9 7-4 1-8-1-9-7zM21 10c-4 0-7 3-9 7 4 1 8-1 9-7z"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="ml" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap">
+  <a href="#home" class="logo serif">LUXE HAIR STUDIO</a>
+  <nav>
+   <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </nav>
+  <a href="#book" class="btn">Book Appointment</a>
+ </div>
+</header>
+
+<main id="home">
+ <section class="wrap hero two">
+  <div class="l">
+   <div class="eyebrow">Your Beauty, Our Passion</div>
+   <h1>Your Hair, Your Style,<br>Your Confidence.</h1>
+   <p>Discover a new version of yourself with expert hairstyling, personalized treatments, and beauty services designed just for you.</p>
+   <div class="row">
+    <a href="#book" class="btn">Book Your Appointment</a>
+    <a href="#services" class="btn out">Explore Our Services</a>
+   </div>
+   <div class="note"><svg><use href="#spk"/></svg>Professional Care. Beautiful Results. Every Visit.</div>
+  </div>
+  <div class="r frame"><div class="photo" role="img" aria-label="Professional hairstylist styling voluminous glossy waves on a female client at Luxe Hair Studio"></div></div>
+ </section>
+
+ <section class="stats">
+  <div class="wrap">
+   <div class="stat"><b>5K+</b><span>Happy Clients</span></div>
+   <div class="stat"><b>8+</b><span>Years of Experience</span></div>
+   <div class="stat"><b>15+</b><span>Expert Stylists</span></div>
+   <div class="stat"><b>20+</b><span>Hair Services</span></div>
+  </div>
+ </section>
+
+ <section id="about" class="wrap about two">
+  <div class="l"><div class="photo w" role="img" aria-label="Hairstylist consulting with a client in front of an arched brass mirror"></div></div>
+  <div class="r">
+   <div class="eyebrow">About Luxe</div>
+   <h2>More Than a Salon, It's Your Beauty Destination.</h2>
+   <div class="t">
+    <p>We believe great hair can make you feel unstoppable. Our salon is a place where creativity meets care, bringing your dream hairstyle to life.</p>
+    <p>From classic cuts to modern transformations, our experienced stylists take the time to understand your preferences and create a look that feels uniquely yours.</p>
+   </div>
+   <a href="#contact" class="btn out" style="margin-top:8px">Discover Our Story</a>
+  </div>
+ </section>
+
+ <section id="services" class="sand sec">
+  <div class="wrap">
+   <div class="head center">
+    <h2>Everything Your Hair Deserves.</h2>
+    <p>Whether you're looking for a fresh new look or a little self-care, explore our range of professional hair services.</p>
+   </div>
+   <div class="cards">
+    <a href="#book" class="card"><div class="ph" role="img" aria-label="Precision haircut and styling"></div><div class="b"><div><h3>Haircut &amp; Styling</h3><p>Fresh cuts and beautiful styles tailored to you.</p></div><span class="more">Explore Service <svg><use href="#arr"/></svg></span></div></a>
+    <a href="#book" class="card"><div class="ph" role="img" aria-label="Dimensional hair coloring and balayage"></div><div class="b"><div><h3>Hair Coloring</h3><p>Bring your personality to life with stunning shades.</p></div><span class="more">Explore Service <svg><use href="#arr"/></svg></span></div></a>
+    <a href="#book" class="card"><div class="ph" role="img" aria-label="Restorative hair gloss and keratin treatments"></div><div class="b"><div><h3>Hair Treatments</h3><p>Restore shine, softness, and healthy-looking hair.</p></div><span class="more">Explore Service <svg><use href="#arr"/></svg></span></div></a>
+    <a href="#book" class="card"><div class="ph" role="img" aria-label="Relaxing hair spa and scalp ritual"></div><div class="b"><div><h3>Hair Spa &amp; Styling</h3><p>Relax, refresh, and give your hair the care it needs.</p></div><span class="more">Explore Service <svg><use href="#arr"/></svg></span></div></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap why">
+  <div class="l">
+   <h2>The Right Hands Make All the Difference.</h2>
+   <p>Your hair deserves attention, expertise, and a little creativity. Here's what makes every visit special.</p>
+  </div>
+  <div class="r">
+   <div class="ben"><div class="n"><span>01</span><svg><use href="#user"/></svg></div><h3>Expert Stylists</h3><p>Skilled professionals who understand your style.</p></div>
+   <div class="ben"><div class="n"><span>02</span><svg><use href="#heart"/></svg></div><h3>Personalized Care</h3><p>Every service is tailored to your hair needs.</p></div>
+   <div class="ben"><div class="n"><span>03</span><svg><use href="#bag"/></svg></div><h3>Premium Products</h3><p>Quality products for beautiful results.</p></div>
+   <div class="ben"><div class="n"><span>04</span><svg><use href="#lotus"/></svg></div><h3>Relaxing Experience</h3><p>Enjoy comfort and care from start to finish.</p></div>
+  </div>
+ </section>
+
+ <section id="gallery" class="sand gal">
+  <div class="wrap" style="padding-bottom:96px">
+   <div class="gal-h">
+    <div><h2>A Little Inspiration for Your Next Look.</h2><p>Take a look at some of our favorite transformations and discover the style that speaks to you.</p></div>
+    <a href="#gallery" class="btn out">View Our Gallery</a>
+   </div>
+   <div class="mas">
+    <figure class="fig f1"><div class="ph" role="img" aria-label="Blonde Balayage"></div><figcaption>Blonde Balayage</figcaption></figure>
+    <figure class="fig f2"><div class="ph" role="img" aria-label="Rich glossy brunette hairstyle with soft layers"></div><figcaption>Glossy Brunette</figcaption></figure>
+    <figure class="fig f3"><div class="ph" role="img" aria-label="Elegant modern chignon hair styling"></div><figcaption>Editorial Styling</figcaption></figure>
+    <figure class="fig f4 w"><div class="ph" role="img" aria-label="Feathered layered haircut with natural movement"></div><figcaption>Layered Haircuts</figcaption></figure>
+    <figure class="fig f5 t"><div class="ph" role="img" aria-label="Radiant hair transformation blowout"></div><figcaption>Signature Blowout</figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap sec">
+  <div class="head center">
+   <h2>Love From Our Lovely Clients.</h2>
+   <p>Nothing makes us happier than seeing our clients leave with a smile and a hairstyle they love.</p>
+  </div>
+  <div class="tcards">
+   <article class="tc"><div><div class="top"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><svg><use href="#quo"/></svg></div><p>"Amazing experience! The stylist understood exactly what I wanted. I absolutely love my new look."</p></div><div class="who">Priya M.</div></article>
+   <article class="tc"><div><div class="top"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><svg><use href="#quo"/></svg></div><p>"The atmosphere was lovely, the staff were friendly, and the results were even better than I expected!"</p></div><div class="who">Ananya R.</div></article>
+   <article class="tc"><div><div class="top"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><svg><use href="#quo"/></svg></div><p>"Finally found a salon that understands my hair. Highly recommend their services!"</p></div><div class="who">Divya S.</div></article>
+  </div>
+ </section>
+
+ <section id="book" class="sand sec book">
+  <div class="wrap two">
+   <div class="l">
+    <div class="eyebrow">Let's Get Started</div>
+    <h2>Your Dream Hairstyle Starts Here.</h2>
+    <p>Ready for a fresh look? Take the first step towards your hair transformation. Fill in your details and book your personalized hairstyling consultation.</p>
+    <div class="price">
+     <div class="t"><b>₹30</b><span>Advance Fee</span></div>
+     <strong>₹30 Advance Consultation Fee</strong>
+     <p>Pay ₹30 in advance to book your hairstyling consultation.</p>
+    </div>
+   </div>
+   <div class="r bcard">
+    <h3>Book Your Consultation</h3>
+    <p>Enter your details and we'll help you get started.</p>
+    <form id="bookForm" novalidate>
+     <div class="fld"><label for="name">Full Name <i>*</i></label><input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required></div>
+     <div class="fld"><label for="email">Email Address <i>*</i></label><input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required></div>
+     <div class="fld"><label for="phone">Phone Number <i>*</i></label><input id="phone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required></div>
+     <button type="submit" class="btn" id="submitBtn"><svg><use href="#card"/></svg><span id="btnText">Pay ₹30 &amp; Book Consultation</span></button>
+     <div class="msg" id="msg" role="status" aria-live="polite"></div>
+     <div class="safe">Your details are safe with us. We'll contact you to confirm your consultation.</div>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <section class="faq">
+  <h2>Got Questions? We've Got Answers.</h2>
+  <div class="list">
+   <details open><summary>Do I need to book an appointment before visiting?<svg><use href="#chev"/></svg></summary><p>Yes, we recommend booking in advance to ensure your preferred time slot is available.</p></details>
+   <details><summary>Can I get a hairstyle recommendation?<svg><use href="#chev"/></svg></summary><p>Absolutely. During your consultation our stylists will suggest looks that suit your hair type and lifestyle.</p></details>
+   <details><summary>Is the ₹30 advance payment refundable?<svg><use href="#chev"/></svg></summary><p>Please contact us to confirm the refund policy for your booking.</p></details>
+   <details><summary>How long does a hairstyling consultation take?<svg><use href="#chev"/></svg></summary><p>Most consultations take around 15–30 minutes, depending on the service you're interested in.</p></details>
+  </div>
+ </section>
+
+ <section id="contact" class="sand sec contact">
+  <div class="wrap two">
+   <div class="l">
+    <div>
+     <h2>Let's Get You Looking Your Best.</h2>
+     <p>Have questions or ready to book your next appointment? We'd love to hear from you.</p>
+    </div>
+    <div class="info">
+     <div><svg><use href="#ph"/></svg><p><small>Phone</small><span>+91 XXXXX XXXXX</span></p></div>
+     <div><svg><use href="#ml"/></svg><p><small>Email</small><span>hello@luxeshairstudio.com</span></p></div>
+     <div><svg><use href="#pin"/></svg><p><small>Address</small><span>Your Salon Address, City</span></p></div>
+     <div><svg><use href="#clk"/></svg><p><small>Working Hours</small><span>Monday – Sunday, 10 AM – 8 PM</span></p></div>
+    </div>
+    <div class="row" style="padding-top:8px;align-items:center">
+     <a href="#book" class="btn">Contact Us</a>
+     <a href="#contact" class="btn pill"><svg><use href="#ig"/></svg>Instagram</a>
+     <a href="#contact" class="btn pill"><svg><use href="#fb"/></svg>Facebook</a>
+    </div>
+   </div>
+   <div class="r map">
+    <div class="pin">
+     <svg><use href="#pin"/></svg>
+     <div><h3>LUXE HAIR STUDIO</h3><p>Your Salon Address, City</p></div>
+     <small>GOOGLE MAPS LOCATION <svg style="width:18px;height:18px"><use href="#ext"/></svg></small>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><div class="logo serif">LUXE HAIR STUDIO</div><p>Beautiful Hair. Beautiful You.</p></div>
+   <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+   <div><h4>Social Media</h4><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">Pinterest</a></div>
+   <div><h4>Contact</h4><span>+91 XXXXX XXXXX</span><a href="#contact">hello@luxeshairstudio.com</a><span>Your Salon Address, City</span></div>
+  </div>
+  <div class="copy">© 2026 Luxe Hair Studio. All Rights Reserved.</div>
+ </div>
+</footer>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwakri2Z5eryhqpc5cppbnID87kmDBSG3M5I3Bjwm9qz3_coL_8iCCy9FER6n2VUo6_9w/exec";
+var PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+var form = document.getElementById("bookForm");
+var btn = document.getElementById("submitBtn");
+var btnText = document.getElementById("btnText");
+var msg = document.getElementById("msg");
+var defaultLabel = btnText.innerHTML;
+
+function setMsg(type, text) {
+  msg.className = "msg " + type;
+  msg.textContent = text;
+}
+
+function showSuccess() {
+  setMsg("ok", "Thank you! Your details are saved. Redirecting you to secure payment…");
+  btnText.textContent = "Redirecting…";
+  setTimeout(function () { window.location.href = PAYMENT_URL; }, 1200);
+}
+
+function showError() {
+  setMsg("err", "Something went wrong. Please check your connection and try again.");
+  btn.disabled = false;
+  btnText.innerHTML = defaultLabel;
+}
+
+form.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = form.name.value.trim();
+  var email = form.email.value.trim();
+  var phone = form.phone.value.trim();
+
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || phone.replace(/\D/g, "").length < 10) {
+    setMsg("err", "Please enter your name, a valid email and a valid phone number.");
+    return;
+  }
+
+  btn.disabled = true;
+  btnText.textContent = "Saving…";
+  msg.className = "msg";
+
+  var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+  fetch(url, { method: "GET", mode: "no-cors" })
+    .then(function () { showSuccess(); })
+    .catch(function () { showError(); });
+});
+</script>
+</body>
+</html>
