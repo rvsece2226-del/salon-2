@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Santhosh Babu — Final-year Electronics and Communication Engineering student, Embedded Systems enthusiast, and UI/UX Designer." />
+  <title>Santhosh Babu — Developer &amp; UI/UX Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient 3D Canvas Particle Constellation -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Architectural Background Grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- 3D Floating Antigravity Geometry Layer -->
+  <div class="scene-3d" id="scene3d" aria-hidden="true">
+    <!-- Floating CSS 3D Cube (Top Right) -->
+    <div class="float-anchor float-anchor--cube-a" data-parallax="0.065" data-scroll-speed="-0.14">
+      <div class="antigravity-bob bob-slow">
+        <div class="geo-cube geo-cube--lg">
+          <div class="geo-cube__face geo-cube__face--front"></div>
+          <div class="geo-cube__face geo-cube__face--back"></div>
+          <div class="geo-cube__face geo-cube__face--right"></div>
+          <div class="geo-cube__face geo-cube__face--left"></div>
+          <div class="geo-cube__face geo-cube__face--top"></div>
+          <div class="geo-cube__face geo-cube__face--bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating CSS 3D Cube (Mid Left) -->
+    <div class="float-anchor float-anchor--cube-b" data-parallax="-0.05" data-scroll-speed="0.1">
+      <div class="antigravity-bob bob-medium">
+        <div class="geo-cube geo-cube--sm">
+          <div class="geo-cube__face geo-cube__face--front"></div>
+          <div class="geo-cube__face geo-cube__face--back"></div>
+          <div class="geo-cube__face geo-cube__face--right"></div>
+          <div class="geo-cube__face geo-cube__face--left"></div>
+          <div class="geo-cube__face geo-cube__face--top"></div>
+          <div class="geo-cube__face geo-cube__face--bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating 3D Orbital Ring (Top Left) -->
+    <div class="float-anchor float-anchor--ring-a" data-parallax="0.045" data-scroll-speed="-0.09">
+      <div class="antigravity-bob bob-drift">
+        <div class="geo-ring geo-ring--lg">
+          <span class="geo-ring__inner"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating 3D Orbital Ring (Lower Right) -->
+    <div class="float-anchor float-anchor--ring-b" data-parallax="-0.06" data-scroll-speed="-0.12">
+      <div class="antigravity-bob bob-slow-reverse">
+        <div class="geo-ring geo-ring--md">
+          <span class="geo-ring__inner"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating 3D Lit Spheres -->
+    <div class="float-anchor float-anchor--sphere-a" data-parallax="0.08" data-scroll-speed="-0.18">
+      <div class="antigravity-bob bob-fast">
+        <div class="geo-sphere geo-sphere--md"></div>
+      </div>
+    </div>
+    <div class="float-anchor float-anchor--sphere-b" data-parallax="-0.075" data-scroll-speed="0.14">
+      <div class="antigravity-bob bob-medium-reverse">
+        <div class="geo-sphere geo-sphere--sm"></div>
+      </div>
+    </div>
+    <div class="float-anchor float-anchor--sphere-c" data-parallax="0.035" data-scroll-speed="-0.06">
+      <div class="antigravity-bob bob-drift">
+        <div class="geo-sphere geo-sphere--xs"></div>
+      </div>
+    </div>
+
+    <!-- Floating Frosted Glass Prism Tiles -->
+    <div class="float-anchor float-anchor--tile-a" data-parallax="0.055" data-scroll-speed="0.08">
+      <div class="antigravity-bob bob-slow">
+        <div class="geo-tile geo-tile--rect"></div>
+      </div>
+    </div>
+    <div class="float-anchor float-anchor--tile-b" data-parallax="-0.04" data-scroll-speed="-0.1">
+      <div class="antigravity-bob bob-medium">
+        <div class="geo-tile geo-tile--diamond"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#home" class="nav-brand" aria-label="Santhosh Babu Home">
+        <span class="nav-brand__mark" aria-hidden="true">SB</span>
+        <span class="nav-brand__text">Santhosh Babu</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="motion-toggle"
+          id="motionToggle"
+          aria-pressed="false"
+          title="Toggle floating antigravity motion"
+        >
+          <span class="motion-toggle__dot" aria-hidden="true"></span>
+          <span class="motion-toggle__label">Float</span>
+        </button>
+        <a href="assets/Santhosh-Babu-Resume.pdf" download class="nav-cta">
+          Resume
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="nav-burger"
+          id="navBurger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="assets/Santhosh-Babu-Resume.pdf" download class="mobile-link mobile-link--cta">Download Resume</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero section">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Open to Entry-Level Roles &amp; Internships</span>
+          </div>
+
+          <p class="hero__eyebrow">ECE &middot; Embedded Systems &middot; UI/UX Design</p>
+          <h1 class="hero__title">
+            Hi, I&rsquo;m<br />
+            <span class="hero__name">Santhosh Babu</span>
+          </h1>
+          <p class="hero__subtitle">
+            Final-year Electronics &amp; Communication Engineering student combining
+            <strong>digital electronics &amp; embedded systems</strong> with clean,
+            user-centered <strong>UI/UX design</strong> and interactive engineering.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              Explore Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="assets/Santhosh-Babu-Resume.pdf" download class="btn btn--ghost">
+              Download Resume
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-chip tilt-card" data-tilt-max="8">
+              <div class="tilt-card__glare"></div>
+              <span class="meta-chip__label">Education</span>
+              <span class="meta-chip__value">RVS College, Dindigul</span>
+            </div>
+            <div class="meta-chip tilt-card" data-tilt-max="8">
+              <div class="tilt-card__glare"></div>
+              <span class="meta-chip__label">Batch</span>
+              <span class="meta-chip__value">2022 &ndash; 2026</span>
+            </div>
+            <div class="meta-chip tilt-card" data-tilt-max="8">
+              <div class="tilt-card__glare"></div>
+              <span class="meta-chip__label">Focus</span>
+              <span class="meta-chip__value">Embedded &middot; UI/UX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Floating Portrait Stage (Original Photo Unmodified) -->
+        <div class="hero__stage reveal reveal--delay-1">
+          <div class="portrait-stage" id="portraitStage">
+            <!-- Ground Levitation Shadow -->
+            <div class="portrait-shadow" aria-hidden="true"></div>
+
+            <!-- Back Depth Card Plane -->
+            <div class="portrait-backplane" aria-hidden="true">
+              <div class="portrait-backplane__grid"></div>
+            </div>
+
+            <!-- Subtle Orbit Ring Behind Portrait -->
+            <div class="portrait-orbit" aria-hidden="true">
+              <span class="portrait-orbit__dot"></span>
+            </div>
+
+            <!-- Main White-Bordered Portrait Card (Original Unmodified Image) -->
+            <figure class="portrait-card">
+              <div class="portrait-card__frame">
+                <img
+                  src="assets/profile.jpg"
+                  alt="Santhosh Babu"
+                  width="912"
+                  height="1280"
+                  decoding="async"
+                  fetchpriority="high"
+                  class="portrait-card__img"
+                />
+              </div>
+              <figcaption class="portrait-card__caption">
+                <span class="portrait-card__name">Santhosh Babu</span>
+                <span class="portrait-card__role">B.E. ECE &rsquo;26</span>
+              </figcaption>
+            </figure>
+
+            <!-- Floating 3D Satellite Chips (Positioned Outside Photo) -->
+            <div class="orbit-chip orbit-chip--tl antigravity-bob bob-medium">
+              <span class="orbit-chip__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </span>
+              <span>Embedded C</span>
+            </div>
+
+            <div class="orbit-chip orbit-chip--tr antigravity-bob bob-slow-reverse">
+              <span class="orbit-chip__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                  <path d="m2 17 10 5 10-5"></path>
+                  <path d="m2 12 10 5 10-5"></path>
+                </svg>
+              </span>
+              <span>Figma &amp; XD</span>
+            </div>
+
+            <div class="orbit-chip orbit-chip--bl antigravity-bob bob-fast">
+              <span class="orbit-chip__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h3l2-6 4 12 3-8 2 2h6"></path>
+                </svg>
+              </span>
+              <span>Signal Processing</span>
+            </div>
+
+            <div class="orbit-chip orbit-chip--br antigravity-bob bob-drift">
+              <span class="orbit-chip__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span>Python &amp; C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Hint -->
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+        <span class="scroll-hint__mouse" aria-hidden="true">
+          <span class="scroll-hint__wheel"></span>
+        </span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 &middot; Profile</span>
+          <h2 class="section-title">Engineering rigor meets clean design.</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="card card--feature tilt-card reveal" data-tilt-max="7">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="18">
+              <span class="card__tag">Executive Summary</span>
+              <p class="about-lead">
+                Final-year <strong>Electronics and Communication Engineering</strong> student with a strong foundation in digital electronics, communication systems, and embedded systems — complemented by practical skills in <strong>UI/UX design</strong>.
+              </p>
+              <p class="about-body">
+                Proficient in creating user-centered designs, wireframes, and interactive prototypes using <strong>Figma</strong> and <strong>Adobe XD</strong>, grounded in usability principles and design thinking. Skilled in <strong>C/C++</strong>, <strong>Embedded C</strong>, and <strong>Python</strong> with hands-on academic projects and laboratory work. A quick learner with strong analytical and problem-solving abilities, seeking an entry-level role or internship to build intuitive, technology-driven solutions.
+              </p>
+            </div>
+          </article>
+
+          <div class="about-stats">
+            <div class="card stat-card tilt-card reveal reveal--delay-1" data-tilt-max="10">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="22">
+                <div class="stat-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </div>
+                <span class="stat-card__value">2022 &ndash; 2026</span>
+                <span class="stat-card__label">Electronics &amp; Communication Engineering</span>
+                <span class="stat-card__sub">RVS College of Engineering, Dindigul</span>
+              </div>
+            </div>
+
+            <div class="card stat-card tilt-card reveal reveal--delay-2" data-tilt-max="10">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="22">
+                <div class="stat-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </div>
+                <span class="stat-card__value">2 Roles</span>
+                <span class="stat-card__label">Trainee Engineer &amp; Game Dev Intern</span>
+                <span class="stat-card__sub">Popular Systems &middot; CodeAlpha</span>
+              </div>
+            </div>
+
+            <div class="card stat-card tilt-card reveal reveal--delay-3" data-tilt-max="10">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="22">
+                <div class="stat-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <span class="stat-card__value">Dual Track</span>
+                <span class="stat-card__label">Hardware Systems &amp; Interface Craft</span>
+                <span class="stat-card__sub">Embedded C &middot; Python &middot; Figma &middot; Adobe XD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-kicker">02 &middot; Selected Work</span>
+            <h2 class="section-title">Interactive 3D Project Showcase</h2>
+            <p class="section-desc">Hover to tilt in 3D space or click any card to inspect the engineering details and live simulations.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="embedded">Embedded</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="uiux">UI/UX</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="gamedev">Game Dev</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Featured Project: Railway Track Acoustic System -->
+          <article
+            class="card project-card project-card--featured tilt-card reveal"
+            data-category="embedded"
+            data-project-id="railway-acoustic"
+            data-tilt-max="8"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open details for Railway Track Acoustic System"
+          >
+            <div class="tilt-card__glare"></div>
+            <div class="project-card__visual card__layer" data-depth="26">
+              <div class="visual-acoustic">
+                <div class="visual-acoustic__badge">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Live Signal Preview
+                </div>
+                <canvas id="miniWaveCanvas" class="visual-acoustic__canvas" aria-hidden="true"></canvas>
+                <div class="visual-acoustic__rail" aria-hidden="true">
+                  <span>Sensor</span>
+                  <span>Filter</span>
+                  <span>Detect</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body card__layer" data-depth="16">
+              <div class="project-card__meta">
+                <span class="pill-tag">Academic Flagship</span>
+                <span class="pill-tag pill-tag--outline">Embedded &amp; Signal Processing</span>
+              </div>
+              <h3 class="project-card__title">Railway Track Acoustic System</h3>
+              <p class="project-card__desc">
+                Acoustic-based railway track monitoring system designed to detect track defects and abnormal vibrations in real time using sound analysis, sensor interfacing, noise reduction, and pattern detection.
+              </p>
+              <div class="chip-row">
+                <span class="tech-chip">Embedded Systems</span>
+                <span class="tech-chip">Signal Processing</span>
+                <span class="tech-chip">Sensor Interfacing</span>
+                <span class="tech-chip">Acoustic Filtering</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="project-card__cta">
+                  Inspect Live Signal Simulation
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: UI/UX Wireframing & Prototyping -->
+          <article
+            class="card project-card tilt-card reveal reveal--delay-1"
+            data-category="uiux"
+            data-project-id="uiux-practice"
+            data-tilt-max="9"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open details for UI/UX Design & Prototyping"
+          >
+            <div class="tilt-card__glare"></div>
+            <div class="project-card__visual card__layer" data-depth="24">
+              <div class="visual-uiux" aria-hidden="true">
+                <div class="uiux-layer uiux-layer--back"></div>
+                <div class="uiux-layer uiux-layer--mid">
+                  <span class="uiux-dot"></span>
+                  <span class="uiux-dot"></span>
+                  <span class="uiux-bar"></span>
+                </div>
+                <div class="uiux-layer uiux-layer--front">
+                  <div class="uiux-block uiux-block--lg"></div>
+                  <div class="uiux-block-row">
+                    <div class="uiux-block"></div>
+                    <div class="uiux-block"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__body card__layer" data-depth="16">
+              <div class="project-card__meta">
+                <span class="pill-tag">Design Practice</span>
+                <span class="pill-tag pill-tag--outline">UI/UX</span>
+              </div>
+              <h3 class="project-card__title">User-Centered UI/UX &amp; Prototypes</h3>
+              <p class="project-card__desc">
+                Wireframes, interactive prototypes, and visual assets built around usability principles and design thinking using Figma, Adobe XD, and Photoshop.
+              </p>
+              <div class="chip-row">
+                <span class="tech-chip">Figma</span>
+                <span class="tech-chip">Adobe XD</span>
+                <span class="tech-chip">Photoshop</span>
+                <span class="tech-chip">Wireframing</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="project-card__cta">
+                  View Design Approach
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Game Development Internship -->
+          <article
+            class="card project-card tilt-card reveal reveal--delay-2"
+            data-category="gamedev"
+            data-project-id="codealpha-gamedev"
+            data-tilt-max="9"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open details for CodeAlpha Game Development Internship"
+          >
+            <div class="tilt-card__glare"></div>
+            <div class="project-card__visual card__layer" data-depth="24">
+              <div class="visual-game" aria-hidden="true">
+                <div class="mini-cube-wrap">
+                  <div class="mini-cube">
+                    <div class="mini-cube__f mini-cube__f--1"></div>
+                    <div class="mini-cube__f mini-cube__f--2"></div>
+                    <div class="mini-cube__f mini-cube__f--3"></div>
+                    <div class="mini-cube__f mini-cube__f--4"></div>
+                    <div class="mini-cube__f mini-cube__f--5"></div>
+                    <div class="mini-cube__f mini-cube__f--6"></div>
+                  </div>
+                </div>
+                <span class="visual-game__tag">CodeAlpha &middot; Dec 2025 &ndash; Jan 2026</span>
+              </div>
+            </div>
+
+            <div class="project-card__body card__layer" data-depth="16">
+              <div class="project-card__meta">
+                <span class="pill-tag">Internship</span>
+                <span class="pill-tag pill-tag--outline">Game Development</span>
+              </div>
+              <h3 class="project-card__title">Game Development Internship</h3>
+              <p class="project-card__desc">
+                Hands-on game development internship at CodeAlpha applying programming logic, interactive design thinking, and structured problem solving.
+              </p>
+              <div class="chip-row">
+                <span class="tech-chip">CodeAlpha</span>
+                <span class="tech-chip">C / C++</span>
+                <span class="tech-chip">Python</span>
+                <span class="tech-chip">Design Thinking</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="project-card__cta">
+                  View Internship Scope
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">03 &middot; Journey</span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__rail-fill" id="timelineRailFill"></div>
+          </div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-item__node" aria-hidden="true"></div>
+            <div class="card timeline-card tilt-card" data-tilt-max="6">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="16">
+                <div class="timeline-card__top">
+                  <span class="timeline-date">Dec 2025 &ndash; Jan 2026</span>
+                  <span class="pill-tag">Internship</span>
+                </div>
+                <h3 class="timeline-card__title">Game Development Intern</h3>
+                <p class="timeline-card__org">CodeAlpha</p>
+                <p class="timeline-card__desc">
+                  Completed a focused game development internship strengthening analytical thinking, interactive logic, and user-centered design execution across collaborative milestones.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal reveal--delay-1">
+            <div class="timeline-item__node" aria-hidden="true"></div>
+            <div class="card timeline-card tilt-card" data-tilt-max="6">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="16">
+                <div class="timeline-card__top">
+                  <span class="timeline-date">August 2025</span>
+                  <span class="pill-tag">Training</span>
+                </div>
+                <h3 class="timeline-card__title">Trainee Engineer</h3>
+                <p class="timeline-card__org">Popular Systems</p>
+                <p class="timeline-card__desc">
+                  Gained practical engineering exposure as a trainee engineer, reinforcing classroom electronics and communication fundamentals with structured real-world workflows.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal reveal--delay-2">
+            <div class="timeline-item__node" aria-hidden="true"></div>
+            <div class="card timeline-card tilt-card" data-tilt-max="6">
+              <div class="tilt-card__glare"></div>
+              <div class="card__layer" data-depth="16">
+                <div class="timeline-card__top">
+                  <span class="timeline-date">2022 &ndash; 2026</span>
+                  <span class="pill-tag pill-tag--outline">Education</span>
+                </div>
+                <h3 class="timeline-card__title">Electronics &amp; Communication Engineering</h3>
+                <p class="timeline-card__org">RVS College of Engineering, Dindigul</p>
+                <p class="timeline-card__desc">
+                  Core coursework spanning digital electronics, communication systems, embedded systems, and signal processing — paired with hands-on laboratory experiments and academic projects.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">04 &middot; Capabilities</span>
+          <h2 class="section-title">Skills &amp; Proficiencies</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card tilt-card reveal" data-tilt-max="9">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="20">
+              <div class="skill-card__head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="skill-index">01</span>
+              </div>
+              <h3 class="skill-card__title">Programming</h3>
+              <p class="skill-card__desc">Firmware-oriented and general-purpose problem solving.</p>
+              <div class="skill-pills">
+                <span class="skill-pill">Embedded C</span>
+                <span class="skill-pill">C / C++</span>
+                <span class="skill-pill">Python</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card skill-card tilt-card reveal reveal--delay-1" data-tilt-max="9">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="20">
+              <div class="skill-card__head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                </div>
+                <span class="skill-index">02</span>
+              </div>
+              <h3 class="skill-card__title">UI/UX &amp; Design</h3>
+              <p class="skill-card__desc">User-centered wireframes, prototypes, and visual craft.</p>
+              <div class="skill-pills">
+                <span class="skill-pill">Figma</span>
+                <span class="skill-pill">Adobe XD</span>
+                <span class="skill-pill">Photoshop</span>
+                <span class="skill-pill">Wireframing</span>
+                <span class="skill-pill">Prototyping</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card skill-card tilt-card reveal reveal--delay-2" data-tilt-max="9">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="20">
+              <div class="skill-card__head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                  </svg>
+                </div>
+                <span class="skill-index">03</span>
+              </div>
+              <h3 class="skill-card__title">ECE &amp; Systems</h3>
+              <p class="skill-card__desc">Hardware foundations applied to real-time sensing.</p>
+              <div class="skill-pills">
+                <span class="skill-pill">Digital Electronics</span>
+                <span class="skill-pill">Embedded Systems</span>
+                <span class="skill-pill">Signal Processing</span>
+                <span class="skill-pill">Sensor Interfacing</span>
+                <span class="skill-pill">Communication Systems</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card skill-card tilt-card reveal reveal--delay-3" data-tilt-max="9">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="20">
+              <div class="skill-card__head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+                  </svg>
+                </div>
+                <span class="skill-index">04</span>
+              </div>
+              <h3 class="skill-card__title">Creative Media</h3>
+              <p class="skill-card__desc">Storytelling and visual post-production tooling.</p>
+              <div class="skill-pills">
+                <span class="skill-pill">Video Editing</span>
+                <span class="skill-pill">Adobe Premiere Pro</span>
+                <span class="skill-pill">Design Thinking</span>
+                <span class="skill-pill">Usability Principles</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section section--last">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="card contact-info tilt-card reveal" data-tilt-max="6">
+            <div class="tilt-card__glare"></div>
+            <div class="card__layer" data-depth="18">
+              <span class="section-kicker">05 &middot; Contact</span>
+              <h2 class="section-title contact-title">Let&rsquo;s build something thoughtful together.</h2>
+              <p class="contact-lead">
+                Seeking entry-level engineering or UI/UX internship opportunities where analytical problem solving and clean interface design come together.
+              </p>
+
+              <div class="contact-list">
+                <div class="contact-row">
+                  <div class="contact-row__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </div>
+                  <div class="contact-row__content">
+                    <span class="contact-row__label">Email</span>
+                    <a href="mailto:santhoshbabu167@gmail.com" class="contact-row__value">santhoshbabu167@gmail.com</a>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="santhoshbabu167@gmail.com" aria-label="Copy email address">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div class="contact-row__content">
+                    <span class="contact-row__label">Phone</span>
+                    <a href="tel:+919578188941" class="contact-row__value">+91 9578188941</a>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="+91 9578188941" aria-label="Copy phone number">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="contact-row__content">
+                    <span class="contact-row__label">Location</span>
+                    <span class="contact-row__value">Dindigul, Tamil Nadu, India</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-actions">
+                <a href="assets/Santhosh-Babu-Resume.pdf" download class="btn btn--primary btn--sm">
+                  Download Resume PDF
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12"></path>
+                    <path d="m7 10 5 5 5-5"></path>
+                    <path d="M5 21h14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          
+<form class="card contact-form tilt-card reveal reveal--delay-1"
+      id="contactForm"
+      data-tilt-max="5">
+
+  <div class="tilt-card__glare"></div>
+
+  <div class="card__layer" data-depth="14">
+
+    <h3 class="form-title">Send a WhatsApp Message</h3>
+
+    <p class="form-hint">
+      Fill in your details and send me a message directly on WhatsApp.
+    </p>
+
+    <div class="field">
+      <label for="senderName">Your Name</label>
+      <input
+        type="text"
+        id="senderName"
+        name="name"
+        placeholder="e.g. Priya Raman"
+        required />
+    </div>
+
+    <div class="field">
+      <label for="senderEmail">Email Address</label>
+      <input
+        type="email"
+        id="senderEmail"
+        name="email"
+        placeholder="you@company.com"
+        required />
+    </div>
+
+    <div class="field">
+      <label for="senderMessage">Message</label>
+      <textarea
+        id="senderMessage"
+        name="message"
+        rows="4"
+        placeholder="Tell me about the role, internship, or project idea..."
+        required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn--primary btn--full">
+      Send via WhatsApp
+
+      <svg width="16" height="16" viewBox="0 0 24 24"
+           fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.8 11.8 0 0 0 12.04 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.6 5.93L.08 24l6.36-1.67a11.8 11.8 0 0 0 5.6 1.42h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.39-8.41ZM12.05 21.7a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.8 9.8 0 1 1 8.35 4.64Zm5.38-7.34c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.88.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+      </svg>
+    </button>
+
+  </div>
+</form>
+
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="footer-brand">
+        <strong>Santhosh Babu</strong> &middot; Electronics &amp; Communication Engineering &amp; UI/UX
+      </p>
+      <a href="#home" class="footer-top">
+        Back to top
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-head">
+        <span class="pill-tag" id="modalBadge">Project</span>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+      </div>
+
+      <!-- Live Interactive Acoustic Signal Simulation (shown for Railway Acoustic project) -->
+      <div class="sim-panel" id="acousticSimPanel" hidden>
+        <div class="sim-panel__header">
+          <div class="sim-status" id="simStatus">
+            <span class="sim-status__dot" aria-hidden="true"></span>
+            <span id="simStatusText">Normal Track Acoustics</span>
+          </div>
+          <div class="sim-controls">
+            <button type="button" class="sim-btn is-active" id="simNormalBtn">Normal Track</button>
+            <button type="button" class="sim-btn sim-btn--alert" id="simDefectBtn">Simulate Defect Spike</button>
+          </div>
+        </div>
+        <canvas id="simCanvas" class="sim-canvas" aria-label="Interactive acoustic signal waveform preview"></canvas>
+        <div class="sim-pipeline">
+          <div class="sim-step"><span>01</span> Acoustic Sensor</div>
+          <div class="sim-arrow" aria-hidden="true">&rarr;</div>
+          <div class="sim-step"><span>02</span> Noise Filter</div>
+          <div class="sim-arrow" aria-hidden="true">&rarr;</div>
+          <div class="sim-step"><span>03</span> Pattern Analysis</div>
+          <div class="sim-arrow" aria-hidden="true">&rarr;</div>
+          <div class="sim-step" id="simAlertStep"><span>04</span> Fault Flag</div>
+        </div>
+        <p class="sim-note">Illustrative real-time waveform simulation representing how acoustic monitoring flags abnormal track vibrations.</p>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-chips" id="modalChips"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
